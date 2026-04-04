@@ -10,18 +10,15 @@ def init_centers(polygon: Polygon, k: int):
 
 if __name__ == "__main__":
     M = Polygon([
-        Point(-1, -1),    
-        Point(-2, 0),   
-        Point(-1, 1.25),
-        Point(-0.8, 0.5),    
-        Point(0.3, 0.6),   
-        Point(1, 1),  
-        Point(2, 0),  
-        Point(1, -1),   
-        Point(0.7, -0.5),    
-    ])
+    Point(0, 0), Point(10, 0), Point(10, 10), Point(0, 10), 
+    Point(0, 6),   
+    Point(8, 6),   
+    Point(8, 4),   
+    Point(0, 4),   
+    Point(0, 0)        
+])
 
-    centers = init_centers(M, 6)
+    centers = init_centers(M, 16)
 
     centers = solve(M, centers)
 

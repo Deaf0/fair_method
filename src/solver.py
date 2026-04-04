@@ -1,18 +1,8 @@
 from typing import List
 from geometry import Point, Polygon
-from clipping import get_voronoi_cell
+from clipping import get_voronoi_cells_shapely
 from min_enclosing_circle import get_minimum_enclosing_circle
 from hausdorff import hausdorff_with_witness
-
-
-def compute_voronoi_cells(polygon: Polygon, centers: List[Point]) -> List[Polygon]:
-    cells = []
-
-    for i in range(len(centers)):
-        cell = get_voronoi_cell(polygon, centers, i)
-        cells.append(cell)
-
-    return cells
 
 
 def update_centers(cells: List[Polygon], old_centers: List[Point]) -> List[Point]:
@@ -30,7 +20,7 @@ def update_centers(cells: List[Polygon], old_centers: List[Point]) -> List[Point
 
 
 def make_one_iteration(polygon: Polygon, centers: List[Point]) -> List[Point]:
-    cells = compute_voronoi_cells(polygon, centers)
+    cells = get_voronoi_cells_shapely(polygon, centers)
     new_centers = update_centers(cells, centers)
     return new_centers
 
