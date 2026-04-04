@@ -2,7 +2,7 @@ from typing import List
 from geometry import Point, Polygon
 from clipping import get_voronoi_cells_shapely
 from min_enclosing_circle import get_minimum_enclosing_circle
-from hausdorff import hausdorff_with_witness
+from hausdorff_discrete import hausdorff_with_witness
 
 
 def update_centers(cells: List[Polygon], old_centers: List[Point]) -> List[Point]:
